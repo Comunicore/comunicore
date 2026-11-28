@@ -4,6 +4,7 @@ import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
 import { AuthStore } from './auth-store';
+import { clearSessionSnapshot } from './session-snapshot';
 
 export const useAuthStore = create<AuthStore>()(
   immer((set) => ({
@@ -11,6 +12,8 @@ export const useAuthStore = create<AuthStore>()(
 
     actions: {
       logout: () => {
+        clearSessionSnapshot();
+
         set((state) => {
           state.status = 'anonymous';
         });

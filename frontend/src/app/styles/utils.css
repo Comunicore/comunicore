@@ -12,6 +12,15 @@
   clip-path: inset(100%) !important;
 }
 
+/*
+ * Блок авторизации в хедере до гидрации: в HTML есть и профиль, и кнопки
+ * входа, нужное выбирает скрипт снимка сессии в <head> (entities/session).
+ */
+html:not([data-session='user']) .session-user-only,
+html[data-session='user'] .session-guest-only {
+  display: none !important;
+}
+
 /* Анимация скелетона */
 
 @utility skeleton-group {

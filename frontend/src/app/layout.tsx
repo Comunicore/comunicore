@@ -3,6 +3,8 @@ import { Inter, Montserrat } from 'next/font/google';
 
 import Providers from './providers/providers';
 
+import { sessionPrepaintScript } from '@/entities/session';
+
 import './styles/globals.css';
 import './styles/utils.css';
 import 'highlight.js/styles/base16/solarized-dark.css';
@@ -34,7 +36,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang='en'>
+    // suppressHydrationWarning: скрипт снимка сессии ставит data-session на <html>
+    // до гидрации
+    <html lang='en' suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: sessionPrepaintScript }} />
+      </head>
       <body className={`${montserrat.variable} ${inter.variable}`}>
         <Providers>{children}</Providers>
       </body>
