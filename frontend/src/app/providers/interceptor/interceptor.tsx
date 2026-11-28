@@ -1,11 +1,11 @@
 'use client';
 
-import { ReactNode, useEffect } from 'react';
+import { ReactNode, useEffect, useMemo } from 'react';
 
 import useInterceptor from './useInterceptor';
 
 import { saveSessionSnapshot, useAuthStore } from '@/entities/session';
-import { useUser } from '@/entities/user';
+import { mapAuthMeToUser, useAuthMeQuery } from '@/entities/user';
 
 import { isApiUrl } from '@/shared/guards/isApiUrl.guard';
 
@@ -17,10 +17,12 @@ const InterceptorProvider = ({ children }: { children: ReactNode }) => {
 
   const isEnabled = status === 'loading' || status === 'authenticated';
 
-  const { user, error, isError } = useUser({
+  const { data, error, isError } = useAuthMeQuery({
     enabled: isEnabled,
   });
-  const userData = user?.user;
+  // Только профиль, без объекта с accessToken: в снимок не должно попадать
+  // ничего, что лежит рядом с токеном.
+  const userData = useMemo(() => (data ? mapAuthMeToUser(data) : null), [data]);
 
   useEffect(() => {
     if (isError && error) {

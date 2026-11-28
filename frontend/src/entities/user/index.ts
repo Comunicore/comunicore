@@ -8,7 +8,7 @@ export {
 export { useAuthMeQuery } from './model/useAuthMeQuery';
 export type { User, UserAchievement, UserLocation } from './model/user.types';
 export type { UserPreview, UserRole } from './model/user-preview.types';
-export { useUser } from './model/useUser';
+export { mapAuthMeToUser, useUser } from './model/useUser';
 export { ProfileAchivements } from './ui/ProfileAchivements';
 export { ProfileUserInfo } from './ui/ProfileUserInfo';
 export { RoleBadge } from './ui/RoleBadge';
