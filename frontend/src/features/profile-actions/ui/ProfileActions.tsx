@@ -10,7 +10,11 @@ import Link from 'next/link';
 
 import { NavigationItem } from '../model/navigation-item.types';
 
-import { selectIsAuthenticated, useAuthStore } from '@/entities/session';
+import {
+  selectIsAuthenticated,
+  type SessionSnapshot,
+  useAuthStore,
+} from '@/entities/session';
 import { useUser } from '@/entities/user';
 
 import { AppRouter } from '@/shared/config/app-router';
@@ -43,12 +47,14 @@ const navigations = [
 
 interface Props {
   className?: string;
+  // снимок сессии: показываем его, пока /user/me не ответил
+  fallbackUser?: SessionSnapshot | null;
 }
 
-export function ProfileActions({ className }: Props) {
+export function ProfileActions({ className, fallbackUser }: Props) {
   const isAuthenticated = useAuthStore(selectIsAuthenticated);
   const { user } = useUser({ enabled: isAuthenticated });
-  const userData = user?.user;
+  const userData = user?.user ?? fallbackUser;
 
   return (
     <nav className={cn(className)}>
@@ -98,12 +104,20 @@ export function ProfileActions({ className }: Props) {
           className='flex items-center gap-x-2.5'
           href={AppRouter.profile.root}
         >
+          {/* data-session-* заполняет скрипт снимка сессии до гидрации
+              (entities/session), поэтому расхождение с HTML ожидаемо */}
           <ProfileAvatar
             width={30}
             authorName={userData ? userData.name : 'Avatar'}
             avatarUrl={userData?.avatarUrl}
+            data-session-avatar=''
+            suppressHydrationWarning
           />
-          <p className='max-w-32 truncate'>
+          <p
+            className='max-w-32 truncate'
+            data-session-name=''
+            suppressHydrationWarning
+          >
             {userData ? userData.name : 'Anonym'}
           </p>
         </Link>
