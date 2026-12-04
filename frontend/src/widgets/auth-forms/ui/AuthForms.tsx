@@ -24,7 +24,8 @@ export function AuthForms() {
           {isLogin ? 'Войти в аккаунт' : 'Создать аккаунт'}
         </h2>
         <p>
-          Добро пожаловать в <span className='text-purple-86'>Comunicore!</span>
+          Добро пожаловать в{' '}
+          <span className='text-pink-d5 font-medium'>Comuniway!</span>
           🎉 Заполните форму, чтобы начать.
         </p>
       </header>

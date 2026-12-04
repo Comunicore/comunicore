@@ -34,7 +34,7 @@ export default function AuthPage() {
           <header className='flex flex-col gap-y-10'>
             <h1 className='text-4xl'>
               <b>
-                comuni<span className='text-purple-67'>core</span>
+                Comuni<span className='text-purple-67'>way</span>
               </b>{' '}
               - место для настоящего общения
             </h1>

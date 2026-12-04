@@ -37,4 +37,4 @@ distributive_files_copy_to_dst_dir "${APP_WORK_DIR}"
 upload_dir_symlink "${APP_WORK_DIR}"
 service_comunicore_production_start
 
-echo '=== comunicore production started ==='
+echo '=== Comuniway production started ==='

@@ -6,7 +6,7 @@ import { cn } from '@/shared/lib/classNames';
 
 interface InfoCardProps {
   icon: React.ReactNode;
-  text: string;
+  text: React.ReactNode;
   className?: string;
 }
 
@@ -35,7 +35,7 @@ export default function HeroSection({ className }: Props) {
       <div className='relative z-0 flex h-auto w-auto items-center justify-center'>
         <Image
           src={logoLetterImage}
-          alt='Comunicore — платформа для общения'
+          alt='Comuniway — платформа для общения'
           className='h-full w-full object-contain drop-shadow-2xl'
           priority
         />
@@ -48,7 +48,11 @@ export default function HeroSection({ className }: Props) {
             👋
           </span>
         }
-        text='Добро пожаловать в Comunicore'
+        text={
+          <>
+            Добро пожаловать в <span className='font-medium'>Comuniway</span>
+          </>
+        }
         className='top-10 left-4'
       />
 

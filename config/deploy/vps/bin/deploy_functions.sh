@@ -26,12 +26,12 @@ function test_instance_name_check() {
 }
 function service_comunicore_production_start() {
   systemctl start "comunicore.service"
-  echo "=== started comunicore production service ==="
+  echo "=== started Comuniway production service ==="
 }
 function service_comunicore_production_stop() {
   systemctl stop "comunicore.service"
 
-  echo "== comunicore production service stopped ... OK"
+  echo "== Comuniway production service stopped ... OK"
 }
 
 # start comunicore_test@${INSTANCE_NAME}.service
