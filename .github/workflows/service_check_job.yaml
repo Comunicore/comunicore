@@ -1,4 +1,4 @@
-name: Check communicore is running
+name: Check Comuniway is running
 permissions:
   contents: read
 # Reusable workflow to check if comunicore service is running

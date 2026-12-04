@@ -1,6 +1,6 @@
 openapi: '3.1.2'
 info:
-  title: Comunicore API
+  title: Comuniway API
   description: API for analyzing interactions in a forum.
   contact:
     name: API Support

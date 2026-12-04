@@ -48,7 +48,7 @@ export function Footer() {
             <Link href={AppRouter.main} className='inline-flex'>
               <Image
                 src={logo}
-                alt='Comunicore'
+                alt='Comuniway'
                 width={180}
                 height={33}
                 className='w-34 lg:w-42'
@@ -129,7 +129,10 @@ export function Footer() {
         </div>
 
         <div className='text-gray-9e flex flex-col gap-6 py-5 text-[16px] lg:flex-row lg:items-center lg:justify-between'>
-          <p>© 2024 Comunicore. Все права защищены.</p>
+          <p>
+            © 2024 <span className='font-medium'>Comuniway</span>. Все права
+            защищены.
+          </p>
 
           <ul className='flex flex-col gap-3 sm:flex-row sm:gap-10'>
             {legalLinks.map(({ label, href }) => (

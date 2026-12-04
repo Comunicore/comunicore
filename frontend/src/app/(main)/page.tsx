@@ -171,7 +171,7 @@ const blogPosts = [
     categoryLabel: 'Обновление',
     categoryClass: 'bg-green-00/20 text-green-00',
     date: '2 дня назад',
-    title: 'Новый дизайн и возможности Comunicore',
+    title: 'Новый дизайн и возможности Comuniway',
     description: 'Рассказываем о главных изменениях и новых функциях форума',
     imageUrl: '/blog-previews/1.jpg',
   },
@@ -233,13 +233,13 @@ export default function Home() {
               <br />
               Будь частью
               <br />
-              <span className='text-purple-67'>Comunicore</span>
+              <span className='text-purple-67'>Comuniway</span>
             </h1>
 
             <p className='text-gray-light leading-6'>
-              Comunicore — это форум для тех, кто ценит живое общение, обмен
-              знаниями и поддержку сообщества. Присоединяйся и стань частью
-              чего-то большего.
+              <span className='font-medium'>Comuniway</span> — это форум для
+              тех, кто ценит живое общение, обмен знаниями и поддержку
+              сообщества. Присоединяйся и стань частью чего-то большего.
             </p>
 
             <Button
@@ -584,7 +584,7 @@ export default function Home() {
               className='mb-2 text-3xl leading-tight font-bold lg:text-4xl'
             >
               Готов стать частью <br />
-              <span className='text-purple-86'>Comunicore?</span>
+              <span className='text-purple-86'>Comuniway?</span>
             </h2>
             <p className='text-light mb-10 text-base'>
               Присоединяйся к нашему сообществу и начни общаться уже сегодня!

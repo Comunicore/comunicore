@@ -1,5 +1,5 @@
 [Unit]
-Description=Comunicore Backend (test environment "%i")
+Description=Comuniway Backend (test environment "%i")
 After=network.target
 
 [Service]

@@ -4,7 +4,7 @@
 # cd project_root;
 # podman run -it --rm -v./frontend/out:/var/www/html -p localhost:8080:80 comunicore:latest
 
-# build comunicore backend
+# build Comuniway backend
 FROM golang:trixie AS backend
 
 WORKDIR /app

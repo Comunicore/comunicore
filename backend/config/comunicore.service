@@ -1,5 +1,5 @@
 [Unit]
-Description=Comunicore Forum Backend
+Description=Comuniway Forum Backend
 After=network.target
 
 [Service]
