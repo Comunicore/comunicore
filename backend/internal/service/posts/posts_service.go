@@ -6,9 +6,9 @@ package posts
 import (
 	"context"
 
-	"github.com/comunicore/comunicore/backend/internal/lib/utils"
-	"github.com/comunicore/comunicore/backend/internal/saga"
-	"github.com/comunicore/comunicore/backend/internal/service/model"
+	"github.com/comuniway/comunicore/backend/internal/lib/utils"
+	"github.com/comuniway/comunicore/backend/internal/saga"
+	"github.com/comuniway/comunicore/backend/internal/service/model"
 )
 
 type CategoryRepo interface {

@@ -9,9 +9,9 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/comunicore/comunicore/backend/internal/apperror"
-	api "github.com/comunicore/comunicore/backend/internal/handler/generated"
-	userService "github.com/comunicore/comunicore/backend/internal/service/user"
+	"github.com/comuniway/comunicore/backend/internal/apperror"
+	api "github.com/comuniway/comunicore/backend/internal/handler/generated"
+	userService "github.com/comuniway/comunicore/backend/internal/service/user"
 )
 
 type UserHandler struct {

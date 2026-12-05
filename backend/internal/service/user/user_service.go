@@ -6,7 +6,7 @@ package user
 import (
 	"context"
 
-	"github.com/comunicore/comunicore/backend/internal/service/model"
+	"github.com/comuniway/comunicore/backend/internal/service/model"
 )
 
 type UserRepo interface {
