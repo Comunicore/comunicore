@@ -84,7 +84,7 @@ function app_backup () {
   # copy app work dir
   cp -a "${APP_WORK_DIR}/./" "${CURRENT_BACKUP_DIR}"
   # hardlink upload dir
-  rm "$CURRENT_BACKUP_DIR/upload"
+  [ -e "$CURRENT_BACKUP_DIR/upload" ] && rm -f "$CURRENT_BACKUP_DIR/upload"
   upload_dir_hardlink "${CURRENT_BACKUP_DIR}"
   # backup database
   db_dump_production "${CURRENT_BACKUP_DIR}"
@@ -173,7 +173,8 @@ function upload_dir_hardlink() {
       exit 1
   fi
 
-  ( cd "${APP_WORK_DIR}" && rm -rf upload
+  ( cd "${APP_WORK_DIR}" || exit
+    [ -e "upload" ] && rm -rf upload
     mkdir upload && cd upload
     cp -al /home/comunicore/upload/./ .
   )
