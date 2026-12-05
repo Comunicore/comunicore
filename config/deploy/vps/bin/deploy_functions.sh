@@ -57,7 +57,7 @@ function service_comunicore_testing_stop() {
 
   echo "== previous service version stopped ... OK"
 }
-# app_backup BACKUP_DIR APP_WORK_DIR
+# app_backup BACKUP_DIR APP_DIR
 function app_backup () {
   local BACKUP_DIR="$1"
   if [[ -z "$BACKUP_DIR" ]];
@@ -65,10 +65,10 @@ function app_backup () {
       echo "!!! error: app_backup got empty backup dir" >&2
       exit 1
   fi
-  local APP_WORK_DIR="$2"
-  if [[ -z "$APP_WORK_DIR" ]];
+  local APP_DIR="$2"
+  if [[ -z "$APP_DIR" ]];
   then
-      echo "!!! error: app_backup got empty app work dir" >&2
+      echo "!!! error: app_backup got empty app dir" >&2
       exit 1
   fi
   # remove dirs older 8 days except last two
@@ -78,18 +78,19 @@ function app_backup () {
     | cut -zd' ' -f2- \
     | xargs -0r rm -rf --
   # create backup dir
+  local CURRENT_BACKUP_DIR
   CURRENT_BACKUP_DIR="${BACKUP_DIR}/$(date +%s)"
   echo "CURRENT_BACKUP_DIR = ${CURRENT_BACKUP_DIR}"
   mkdir -p "${CURRENT_BACKUP_DIR}"
   # copy app work dir
-  cp -a "${APP_WORK_DIR}/./" "${CURRENT_BACKUP_DIR}"
+  cp -a "${APP_DIR}/./" "${CURRENT_BACKUP_DIR}"
   # hardlink upload dir
   [ -e "$CURRENT_BACKUP_DIR/upload" ] && rm -f "$CURRENT_BACKUP_DIR/upload"
   upload_dir_hardlink "${CURRENT_BACKUP_DIR}"
   # backup database
   db_dump_production "${CURRENT_BACKUP_DIR}"
 
-  echo "=== Work dir ${APP_WORK_DIR} backuped ==="
+  echo "=== Work dir ${APP_DIR} backuped ==="
   ls -al "${CURRENT_BACKUP_DIR}"
 }
 function app_dir_clear() {
@@ -111,6 +112,7 @@ function archive_read() {
       echo "!!! error: archive_read got empty app work dir" >&2
       exit 1
   fi
+  echo "=== loading archive ==="
   cat > "${APP_WORK_DIR}/comunicore.tar.xz"
 
   echo "=== got archive ==="
@@ -165,35 +167,42 @@ function distributive_files_copy_to_dst_dir() {
   echo "=== distributive files copied to app dir ==="
   ls -la "${APP_WORK_DIR}"
 }
+# upload_dir_hardlink APP_DIR
 function upload_dir_hardlink() {
-  local APP_WORK_DIR="$1"
-  if [[ -z "$APP_WORK_DIR" ]];
+  local APP_DIR="$1"
+  if [[ -z "$APP_DIR" ]];
   then
       echo "!!! error: upload_dir_hardlink got empty app work dir" >&2
       exit 1
   fi
 
-  ( cd "${APP_WORK_DIR}" || exit
+  ( cd "${APP_DIR}/backend" || exit
     [ -e "upload" ] && rm -rf upload
     mkdir upload && cd upload
     cp -al /home/comunicore/upload/./ .
   )
   echo "=== upload directory hardlinked to instance ==="
   echo "directory list head (note link count 2 or more)"
-  ls -la "${APP_WORK_DIR}/upload" | head
+  ls -la "${APP_DIR}/backend/upload"
+  ls -la "${APP_DIR}/backend/upload/" | head
 }
+# upload_dir_symlink BACKEND_DIR
 function upload_dir_symlink() {
-  local APP_WORK_DIR="$1"
-  if [[ -z "$APP_WORK_DIR" ]];
+  local BACKEND_DIR="$1"
+  if [[ -z "$BACKEND_DIR" ]];
   then
-      echo "!!! error: upload_dir_symlink got empty app work dir" >&2
+      echo "!!! error: upload_dir_symlink got empty backend dir" >&2
       exit 1
   fi
 
-  ln -s /home/comunicore/upload "$APP_WORK_DIR/upload"
+  echo "=== Current BACKEND_DIR content ==="
+  ls -la "$BACKEND_DIR" || echo "No BACKEND_DIR $BACKEND_DIR"
+  ls -la "$BACKEND_DIR/upload" || echo "No $BACKEND_DIR/upload"
+  [ -e "$BACKEND_DIR/upload" ] && rm -rf "$BACKEND_DIR/upload"
+  ln -s /home/comunicore/upload "$BACKEND_DIR/upload"
   echo "=== upload directory symlinked ==="
   echo "directory list head (note dir not empty)"
-  ls -la "${APP_WORK_DIR}/upload" | head
+  ls -la "${BACKEND_DIR}/upload/" | head
 }
 
 function db_drop_tables() {
