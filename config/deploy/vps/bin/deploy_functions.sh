@@ -145,9 +145,11 @@ function service_file_check() {
 
   if ! diff -q "${ARCHIVE_DIR}/comunicore/comunicore.service" /etc/systemd/system/comunicore.service;
   then
+      diff -u "${ARCHIVE_DIR}/comunicore/comunicore.service" /etc/systemd/system/comunicore.service;
       echo "error new and installed comunicore.service differs"
       echo "manual fix required"
       echo "deploy stopped"
+      trap - EXIT
       exit 1
   fi
   echo "=== comunicore.service file not changed - OK ==="
