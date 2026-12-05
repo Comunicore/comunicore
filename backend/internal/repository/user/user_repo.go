@@ -9,10 +9,10 @@ import (
 	"fmt"
 	"net/url"
 
-	"github.com/comunicore/comunicore/backend/internal/apperror"
-	"github.com/comunicore/comunicore/backend/internal/repository"
-	userDb "github.com/comunicore/comunicore/backend/internal/repository/sqlc/db"
-	"github.com/comunicore/comunicore/backend/internal/service/model"
+	"github.com/comuniway/comunicore/backend/internal/apperror"
+	"github.com/comuniway/comunicore/backend/internal/repository"
+	userDb "github.com/comuniway/comunicore/backend/internal/repository/sqlc/db"
+	"github.com/comuniway/comunicore/backend/internal/service/model"
 )
 
 type UserRepo struct {

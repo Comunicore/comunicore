@@ -7,9 +7,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/comunicore/comunicore/backend/internal/apperror"
-	"github.com/comunicore/comunicore/backend/internal/repository"
-	authDb "github.com/comunicore/comunicore/backend/internal/repository/sqlc/db"
+	"github.com/comuniway/comunicore/backend/internal/apperror"
+	"github.com/comuniway/comunicore/backend/internal/repository"
+	authDb "github.com/comuniway/comunicore/backend/internal/repository/sqlc/db"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgtype"
 )

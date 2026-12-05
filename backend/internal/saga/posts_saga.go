@@ -9,8 +9,8 @@ import (
 	"fmt"
 	"uuid"
 
-	"github.com/comunicore/comunicore/backend/internal/apperror"
-	"github.com/comunicore/comunicore/backend/internal/service/model"
+	"github.com/comuniway/comunicore/backend/internal/apperror"
+	"github.com/comuniway/comunicore/backend/internal/service/model"
 )
 
 type CategoryRepo interface {

@@ -8,9 +8,9 @@ import (
 	"net/http"
 	"time"
 
-	api "github.com/comunicore/comunicore/backend/internal/handler/generated"
-	urlencode "github.com/comunicore/comunicore/backend/internal/lib/urlEncode"
-	authService "github.com/comunicore/comunicore/backend/internal/service/auth"
+	api "github.com/comuniway/comunicore/backend/internal/handler/generated"
+	urlencode "github.com/comuniway/comunicore/backend/internal/lib/urlEncode"
+	authService "github.com/comuniway/comunicore/backend/internal/service/auth"
 	"github.com/google/uuid"
 )
 

@@ -9,7 +9,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/comunicore/comunicore/backend/internal/lib/config"
+	"github.com/comuniway/comunicore/backend/internal/lib/config"
 	"github.com/golang-migrate/migrate/v4"
 
 	_ "github.com/golang-migrate/migrate/v4/database/pgx/v5"

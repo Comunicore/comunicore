@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/comunicore/comunicore/backend/internal/tests"
+	"github.com/comuniway/comunicore/backend/internal/tests"
 	"github.com/gavv/httpexpect/v2"
 )
 
