@@ -12,7 +12,7 @@ jobs:
     # this will call the reusable workflow to build frontend and backend and upload the build artifacts
     uses: ./.github/workflows/build_job.yaml
     with:
-      site_url: 'https://comunicore.mooo.com'
+      site_url: 'https://comuniway.com'
       run_build: true
       run_tests: true
       run_lint:  true
@@ -31,7 +31,7 @@ jobs:
         run: |
           echo "$DEPLOY_SSH_KEY" > ./deploy_key
           chmod 600 ./deploy_key
-          ssh -i ./deploy_key -o StrictHostKeychecking=no comunicore@comunicore.mooo.com cat < ./comunicore_bin.tar.xz
+          ssh -i ./deploy_key -o StrictHostKeychecking=no comunicore@comuniway.com cat < ./comunicore_bin.tar.xz
         env:
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
       - name: Delete deploy branch
@@ -48,4 +48,4 @@ jobs:
     needs: deploy
     uses: ./.github/workflows/service_check_job.yaml
     with:
-      site_url: 'https://comunicore.mooo.com'
+      site_url: 'https://comuniway.com'
